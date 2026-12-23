@@ -1277,7 +1277,11 @@ function bind() {
     (b) => (b.onclick = () => showPage(b.dataset.page)),
   );
   $("#settingsButton").onclick = () => showPage("manage");
+  $("#signInButton").onclick = () =>
+    $("#loginScreen").classList.remove("hidden");
   $("#signOutButton").onclick = () => signOut(auth);
+  $("#publicWheelButton").onclick = () =>
+    $("#loginScreen").classList.add("hidden");
   $("#personSelect").onchange = (e) => {
     currentPerson = e.target.value;
     learningPath = [];
@@ -2450,16 +2454,30 @@ function addRow() {
   save();
 }
 
+function setPrivateNavigation(isSignedIn) {
+  $(".bottom-nav button").forEach((button) => {
+    button.hidden = !isSignedIn && button.dataset.page !== "explore";
+  });
+  $("#signInButton").hidden = isSignedIn;
+  $("#signOutButton").hidden = !isSignedIn;
+}
+
 initUI();
 onAuthStateChanged(auth, async (user) => {
   if (user) {
+    setPrivateNavigation(true);
     $("#settingsButton").hidden = user.uid !== adminUid;
     $("#loginScreen").classList.add("hidden");
     await startData();
   } else {
-    $("#settingsButton").hidden = true;
     ready = false;
     unsubscribe?.();
-    $("#loginScreen").classList.remove("hidden");
+    unsubscribe = null;
+    data = structuredClone(seed);
+    setPrivateNavigation(false);
+    $("#settingsButton").hidden = true;
+    $("#loginScreen").classList.add("hidden");
+    showPage("explore");
+    renderOutings();
   }
 });
