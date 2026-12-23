@@ -2455,7 +2455,7 @@ function addRow() {
 }
 
 function setPrivateNavigation(isSignedIn) {
-  $(".bottom-nav button").forEach((button) => {
+  [...document.querySelectorAll(".bottom-nav button")].forEach((button) => {
     button.hidden = !isSignedIn && button.dataset.page !== "explore";
   });
   $("#signInButton").hidden = isSignedIn;
