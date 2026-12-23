@@ -21,8 +21,9 @@
           id="settingsButton"
           aria-label="Open manage page"
         >
-          ⚙</button
-        ><button class="icon-button" id="signOutButton" aria-label="Sign out">
+          ⚙</button>
+        <button class="secondary" id="signInButton" hidden>Sign in</button>
+        <button class="icon-button" id="signOutButton" aria-label="Sign out" hidden>
           ↪
         </button>
       </div>
@@ -386,6 +387,9 @@
         /></label>
         <p id="loginError" class="error"></p>
         <button class="primary wide">Sign in</button>
+        <button type="button" class="secondary wide" id="publicWheelButton">
+          Continue to the public outing wheel
+        </button>
       </form>
     </div>
     <script type="module" src="firebase-app.js"></script>
